@@ -24,6 +24,30 @@
           "value": "确定每个奇数玩家人数下的精确经典基准，从而量化多边形游戏中量子策略的优势。"
         }
       },
+      "review": {
+        "boundary_cases": "The triangle and pentagon cases give 7/8 and 29/32. The empty matching is included and an input without a matching remains subject to both parity tests.",
+        "correspondence": {
+          "conclusion": "Every normalized nonnegative distribution of local tables has winning probability at most the Fibonacci value, and some single table attains the value for each eligible count.",
+          "correspondence": "Fin P represents the cycle and finRotate its successor. Bool tables model local responses, ZMod 2 expresses each parity condition, and the finite real sums recover the uniform model.",
+          "definitions": "Section IV.A.1, pp. 12–13, Conditions 1–6 specify actual local outputs, middle parity and parity for every compatible matching.",
+          "hypotheses": "There are at least three players, the count is odd, and input strings are uniform. A local table uses only its own bit and input-independent shared randomness.",
+          "reviewer": "site-review-v57v0xzUT4_TRd5tea1lGnVbQlJp4LIIietebc6SGTg",
+          "scope": "The target is the uniform-input classical value of the base P-player polygon game. The inscribed multiplayer game, quantum protocols and other input distributions are outside this conjecture.",
+          "source_statement": "Section IV.A.3, p. 14, Eq. (94) and the immediately following conjecture give the exact-value question for odd player counts."
+        },
+        "dependencies": "The target uses Mathlib for finite types, parity and Fibonacci numbers. The separate solution references the fixed TrureTuring revision listed in the review evidence.",
+        "domains": "P is natural. Each player has a Boolean input and a Boolean triple as output. Matchings are finite sets of oriented cycle-edge indices. Strategy weights are real.",
+        "evidence": {
+          "audit_sha256": "6165278525a3f8f233d3853379ce039ed73790d58af27aca70c2914a7f2f2a77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d10ad6d57a6a44a8ed5a36d1d7f263dad3e644404dbcd3adfb537f6e58cad995"
+        },
+        "nonvacuity": "The strategy space contains the all-zero table and arbitrary point masses on tables. Each input has mass 1/2^P and the target explicitly requires an attaining table.",
+        "preparer": "site-publication-7459c9a2a5bf6721350c9c9020983679cf04958b",
+        "reviewer": "site-review-v57v0xzUT4_TRd5tea1lGnVbQlJp4LIIietebc6SGTg",
+        "source_sha256": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8",
+        "target_digest": "650806b36b60a3da2f396e6a27260332ca2187a86de128e18be9fab306c82f67"
+      },
       "source": {
         "authors": [
           "Vir B. Bulchandani",
@@ -36,7 +60,7 @@
         "revision": "7459c9a2a5bf6721350c9c9020983679cf04958b",
         "sha256": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "650806b36b60a3da2f396e6a27260332ca2187a86de128e18be9fab306c82f67"
     }
   }
