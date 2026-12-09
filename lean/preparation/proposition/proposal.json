@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P\\ge 3$ be odd. Place the players at the vertices $i\\in\\mathbb Z/P\\mathbb Z$ of a cycle, with edge $i$ going from $i$ to $i+1$.",
+      "id": "odd-player-cycle",
+      "lean_fragment": "  exact ∀ P : ℕ, Odd P → 3 ≤ P →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Draw $x=(x_i)_i$ uniformly from all $2^P$ bit strings.",
+      "id": "uniform-inputs",
+      "lean_fragment": "noncomputable def OddPolygonGame.winProbability (P : ℕ) (μ : (Fin P → Bool → Bool × Bool × Bool) → ℝ) : ℝ := by\n  classical\n  exact ∑ s, μ s * ((Finset.univ.filter (OddPolygonGame.wins P s)).card : ℝ) / 2 ^ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each player sees only $x_i$. A deterministic local response table $s$ returns $(a_i,b_i^0,c_i)$ on input $0$ and $(d_i,b_i^1,e_i)$ on input $1$, with all entries bits.\n\nThe players win on $x$ when every returned triple has even parity",
+      "id": "local-responses-and-parity",
+      "lean_fragment": "def OddPolygonGame.wins (P : ℕ) (s : Fin P → Bool → Bool × Bool × Bool) (x : Fin P → Bool) : Prop :=\n  (∀ i, ((s i (x i)).1.toNat + (s i (x i)).2.1.toNat +\n    (s i (x i)).2.2.toNat : ZMod 2) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of the returned middle bits $\\sum_i b_i^{x_i}$ is even",
+      "id": "middle-parity",
+      "lean_fragment": "  (∑ i, ((s i (x i)).2.1.toNat : ZMod 2)) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every matching $M$ whose covered vertices are exactly the ones of $x$ satisfies\n$$\n\\sum_{i\\in M}(d_i+e_{i+1})+\\sum_{j\\notin V(M)}a_j\n\\equiv |M|\\pmod 2.\n$$\nHere $V(M)$ is the set of vertices covered by $M$. We index $M$ by its oriented edges and allow the empty matching. If $x$ comes from no matching, only the two parity requirements apply.",
+      "id": "matching-parity",
+      "lean_fragment": "  ∀ M : Finset (Fin P), OddPolygonGame.IsMatching P M → OddPolygonGame.matchingInput P M = x →\n    (∑ i ∈ M, ((s i true).1.toNat + (s (finRotate P i) true).2.2.toNat : ZMod 2)) +\n      (∑ i ∈ Finset.univ.filter (fun i => OddPolygonGame.matchingInput P M i = false),\n        ((s i false).1.toNat : ZMod 2)) = (M.card : ZMod 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w_P(s)$ for the fraction of inputs won by $s$. A shared-randomness classical strategy samples such a table independently of $x$, with weights $\\mu(s)\\ge 0$ and $\\sum_s\\mu(s)=1$.",
+      "id": "shared-randomness",
+      "lean_fragment": "    (∀ μ : (Fin P → Bool → Bool × Bool × Bool) → ℝ,\n      (∀ s, 0 ≤ μ s) → ∑ s, μ s = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every such $\\mu$ must satisfy $\\sum_s\\mu(s)w_P(s)\\le 1-F_{P-1}/2^P$",
+      "id": "classical-upper-bound",
+      "lean_fragment": "      OddPolygonGame.winProbability P μ ≤ 1 - (Nat.fib (P - 1) : ℝ) / 2 ^ P) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each such $P$ some deterministic table $s$ must attain $w_P(s)=1-F_{P-1}/2^P$.",
+      "id": "deterministic-attainment",
+      "lean_fragment": "    ∃ s : Fin P → Bool → Bool × Bool × Bool,\n      ((Finset.univ.filter (OddPolygonGame.wins P s)).card : ℝ) / 2 ^ P =\n        1 - (Nat.fib (P - 1) : ℝ) / 2 ^ P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7459c9a2a5bf6721350c9c9020983679cf04958b",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the exact classical winning probability for every odd cycle, with an upper bound for shared randomness and a deterministic table attaining it.",
+      "credit": "Vir B. Bulchandani, Fiona J. Burnell and S. L. Sondhi give the lower bound and pose tightness after Eq. (94). The fixed TrureTuring declaration proves the full claim.",
+      "motivation": "The puzzle measures how much the winning probability of local players falls below the perfect quantum strategy as the odd cycle grows.",
+      "statement": "Let $P\\ge 3$ be odd. Place the players at the vertices $i\\in\\mathbb Z/P\\mathbb Z$ of a cycle, with edge $i$ going from $i$ to $i+1$. Draw $x=(x_i)_i$ uniformly from all $2^P$ bit strings. Each player sees only $x_i$. A deterministic local response table $s$ returns $(a_i,b_i^0,c_i)$ on input $0$ and $(d_i,b_i^1,e_i)$ on input $1$, with all entries bits.\n\nThe players win on $x$ when every returned triple has even parity, the sum of the returned middle bits $\\sum_i b_i^{x_i}$ is even, and every matching $M$ whose covered vertices are exactly the ones of $x$ satisfies\n$$\n\\sum_{i\\in M}(d_i+e_{i+1})+\\sum_{j\\notin V(M)}a_j\n\\equiv |M|\\pmod 2.\n$$\nHere $V(M)$ is the set of vertices covered by $M$. We index $M$ by its oriented edges and allow the empty matching. If $x$ comes from no matching, only the two parity requirements apply.\n\nWrite $w_P(s)$ for the fraction of inputs won by $s$. A shared-randomness classical strategy samples such a table independently of $x$, with weights $\\mu(s)\\ge 0$ and $\\sum_s\\mu(s)=1$. Is the optimal classical winning probability\n$$\np_{\\mathrm{cl}}^*(P)=1-\\frac{F_{P-1}}{2^P},\n\\qquad F_0=0,\\quad F_1=1,\\quad F_{n+2}=F_{n+1}+F_n\n$$\nfor every odd $P\\ge 3$? Equivalently, every such $\\mu$ must satisfy $\\sum_s\\mu(s)w_P(s)\\le 1-F_{P-1}/2^P$, and for each such $P$ some deterministic table $s$ must attain $w_P(s)=1-F_{P-1}/2^P$.",
+      "title": "Bulchandani–Burnell–Sondhi’s Fibonacci conjecture for the odd polygon game"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述每个奇数人数下的精确经典胜率，要求任意共享随机策略的上界及确定性应答表取等。",
+      "credit": "Bulchandani、Burnell 与 Sondhi 给出式（94）的下界并猜想它是锐界。固定的 TrureTuring 声明证明完整命题。",
+      "motivation": "每个奇数人数下的精确经典胜率，为衡量多边形游戏中完美量子策略的优势提供基准。",
+      "statement": "设 $P\\ge 3$ 为奇数。将玩家放在环的顶点 $i\\in\\mathbb Z/P\\mathbb Z$ 上，边 $i$ 由 $i$ 指向 $i+1$。从全部 $2^P$ 个比特串中均匀抽取 $x=(x_i)_i$，每位玩家只能看到自己的 $x_i$。确定性局部应答表 $s$ 在输入 $0$ 时返回 $(a_i,b_i^0,c_i)$，在输入 $1$ 时返回 $(d_i,b_i^1,e_i)$，各输出分量都是比特。\n\n在输入 $x$ 上获胜需要同时满足三项条件。每位玩家返回的三元组具有偶校验，所有返回的中位比特之和 $\\sum_i b_i^{x_i}$ 为偶数，并且对每个所覆盖顶点恰为 $x$ 中取值 $1$ 的顶点的匹配 $M$，都有\n$$\n\\sum_{i\\in M}(d_i+e_{i+1})+\\sum_{j\\notin V(M)}a_j\n\\equiv |M|\\pmod 2.\n$$\n这里 $V(M)$ 是 $M$ 所覆盖的顶点集合。用有向边的编号表示 $M$，并允许空匹配。若没有匹配与 $x$ 对应，则只要求前两项奇偶性条件。\n\n记 $w_P(s)$ 为应答表 $s$ 获胜的输入所占比例。使用共享随机性的经典策略以权重 $\\mu(s)\\ge 0$ 抽取确定性应答表，且 $\\sum_s\\mu(s)=1$，抽取与输入 $x$ 独立。对每个奇数 $P\\ge 3$，作者猜想最优经典胜率满足\n$$\np_{\\mathrm{cl}}^*(P)=1-\\frac{F_{P-1}}{2^P},\n\\qquad F_0=0,\\quad F_1=1,\\quad F_{n+2}=F_{n+1}+F_n.\n$$\n这一猜想是否成立？等价地，对每个这样的 $P$，任意上述 $\\mu$ 都满足 $\\sum_s\\mu(s)w_P(s)\\le 1-F_{P-1}/2^P$，且存在一张确定性应答表 $s$ 使 $w_P(s)=1-F_{P-1}/2^P$。",
+      "title": "Bulchandani–Burnell–Sondhi 的奇数边多边形游戏斐波那契猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210345-F720-BBSOddPolygonGameClassicalValue",
+  "review_scope": {
+    "boundary_cases": "The triangle and pentagon cases give 7/8 and 29/32. The empty matching is included and an input without a matching remains subject to both parity tests.",
+    "correspondence": {
+      "conclusion": "Every normalized nonnegative distribution of local tables has winning probability at most the Fibonacci value, and some single table attains the value for each eligible count.",
+      "correspondence": "Fin P represents the cycle and finRotate its successor. Bool tables model local responses, ZMod 2 expresses each parity condition, and the finite real sums recover the uniform model.",
+      "definitions": "Section IV.A.1, pp. 12–13, Conditions 1–6 specify actual local outputs, middle parity and parity for every compatible matching.",
+      "hypotheses": "There are at least three players, the count is odd, and input strings are uniform. A local table uses only its own bit and input-independent shared randomness.",
+      "reviewer": "site-review-v57v0xzUT4_TRd5tea1lGnVbQlJp4LIIietebc6SGTg",
+      "scope": "The target is the uniform-input classical value of the base P-player polygon game. The inscribed multiplayer game, quantum protocols and other input distributions are outside this conjecture.",
+      "source_statement": "Section IV.A.3, p. 14, Eq. (94) and the immediately following conjecture give the exact-value question for odd player counts."
+    },
+    "dependencies": "The target uses Mathlib for finite types, parity and Fibonacci numbers. The separate solution references the fixed TrureTuring revision listed in the review evidence.",
+    "domains": "P is natural. Each player has a Boolean input and a Boolean triple as output. Matchings are finite sets of oriented cycle-edge indices. Strategy weights are real.",
+    "nonvacuity": "The strategy space contains the all-zero table and arbitrary point masses on tables. Each input has mass 1/2^P and the target explicitly requires an attaining table.",
+    "preparer": "site-publication-7459c9a2a5bf6721350c9c9020983679cf04958b",
+    "reviewer": "site-review-v57v0xzUT4_TRd5tea1lGnVbQlJp4LIIietebc6SGTg",
+    "source_sha256": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8",
+    "target_digest": "650806b36b60a3da2f396e6a27260332ca2187a86de128e18be9fab306c82f67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vir B. Bulchandani",
+      "Fiona J. Burnell",
+      "S. L. Sondhi"
+    ],
+    "locator": "arXiv:2206.11252v2, §IV.A.3, Classical winning probabilities, printed/PDF p. 14, Eq. (94) and the immediately following sentence “We conjecture that this bound is tight.” The rules are in §IV.A.1, pp. 12–13, Conditions 1–6, including Eq. (84).",
+    "path": "README.md",
+    "prior_credit": "Bulchandani, Burnell and Sondhi give the attaining strategy for the lower bound in Eqs. (92)–(94) and record the exact values for three and five players in §IV.A.3, p. 14, the latter in Eq. (91). They conjecture tightness for every odd player count.",
+    "revision": "7459c9a2a5bf6721350c9c9020983679cf04958b",
+    "sha256": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8"
+  },
+  "source_digest": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8",
+  "sources": {
+    "README.md": {
+      "sha256": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Edge `i` joins player `i` to `finRotate P i`. -/\ndef OddPolygonGame.IsMatching (P : ℕ) (M : Finset (Fin P)) : Prop :=\n  ∀ i ∈ M, finRotate P i ∉ M\n\n/-- The input is true exactly at endpoints of matching edges. -/\ndef OddPolygonGame.matchingInput (P : ℕ) (M : Finset (Fin P)) : Fin P → Bool :=\n  fun i => decide (i ∈ M ∨ (finRotate P).symm i ∈ M)\n\n/-- Even local triples, even middle parity, and the source matching rule. -/\ndef OddPolygonGame.wins (P : ℕ) (s : Fin P → Bool → Bool × Bool × Bool) (x : Fin P → Bool) : Prop :=\n  (∀ i, ((s i (x i)).1.toNat + (s i (x i)).2.1.toNat +\n    (s i (x i)).2.2.toNat : ZMod 2) = 0) ∧\n  (∑ i, ((s i (x i)).2.1.toNat : ZMod 2)) = 0 ∧\n  ∀ M : Finset (Fin P), OddPolygonGame.IsMatching P M → OddPolygonGame.matchingInput P M = x →\n    (∑ i ∈ M, ((s i true).1.toNat + (s (finRotate P i) true).2.2.toNat : ZMod 2)) +\n      (∑ i ∈ Finset.univ.filter (fun i => OddPolygonGame.matchingInput P M i = false),\n        ((s i false).1.toNat : ZMod 2)) = (M.card : ZMod 2)\n\n/-- Shared randomness is a probability weight on all local deterministic response tables. -/\nnoncomputable def OddPolygonGame.winProbability (P : ℕ) (μ : (Fin P → Bool → Bool × Bool × Bool) → ℝ) : ℝ := by\n  classical\n  exact ∑ s, μ s * ((Finset.univ.filter (OddPolygonGame.wins P s)).card : ℝ) / 2 ^ P\n\n/-- The classical upper bound and deterministic attainment, for every odd polygon. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ P : ℕ, Odd P → 3 ≤ P →\n    (∀ μ : (Fin P → Bool → Bool × Bool × Bool) → ℝ,\n      (∀ s, 0 ≤ μ s) → ∑ s, μ s = 1 →\n      OddPolygonGame.winProbability P μ ≤ 1 - (Nat.fib (P - 1) : ℝ) / 2 ^ P) ∧\n    ∃ s : Fin P → Bool → Bool × Bool × Bool,\n      ((Finset.univ.filter (OddPolygonGame.wins P s)).card : ℝ) / 2 ^ P =\n        1 - (Nat.fib (P - 1) : ℝ) / 2 ^ P\n",
+    "state": "preparing",
+    "target_digest": "650806b36b60a3da2f396e6a27260332ca2187a86de128e18be9fab306c82f67"
+  },
+  "target_id": "proposition"
+}
