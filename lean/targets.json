@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210345-F720-BBSOddPolygonGameClassicalValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P\\ge 3$ be odd. Place the players at the vertices $i\\in\\mathbb Z/P\\mathbb Z$ of a cycle, with edge $i$ going from $i$ to $i+1$. Draw $x=(x_i)_i$ uniformly from all $2^P$ bit strings. Each player sees only $x_i$. A deterministic local response table $s$ returns $(a_i,b_i^0,c_i)$ on input $0$ and $(d_i,b_i^1,e_i)$ on input $1$, with all entries bits.\n\nThe players win on $x$ when every returned triple has even parity, the sum of the returned middle bits $\\sum_i b_i^{x_i}$ is even, and every matching $M$ whose covered vertices are exactly the ones of $x$ satisfies\n$$\n\\sum_{i\\in M}(d_i+e_{i+1})+\\sum_{j\\notin V(M)}a_j\n\\equiv |M|\\pmod 2.\n$$\nHere $V(M)$ is the set of vertices covered by $M$. We index $M$ by its oriented edges and allow the empty matching. If $x$ comes from no matching, only the two parity requirements apply.\n\nWrite $w_P(s)$ for the fraction of inputs won by $s$. A shared-randomness classical strategy samples such a table independently of $x$, with weights $\\mu(s)\\ge 0$ and $\\sum_s\\mu(s)=1$. Is the optimal classical winning probability\n$$\np_{\\mathrm{cl}}^*(P)=1-\\frac{F_{P-1}}{2^P},\n\\qquad F_0=0,\\quad F_1=1,\\quad F_{n+2}=F_{n+1}+F_n\n$$\nfor every odd $P\\ge 3$? Equivalently, every such $\\mu$ must satisfy $\\sum_s\\mu(s)w_P(s)\\le 1-F_{P-1}/2^P$, and for each such $P$ some deterministic table $s$ must attain $w_P(s)=1-F_{P-1}/2^P$.",
+          "title": "Bulchandani–Burnell–Sondhi’s Fibonacci conjecture for the odd polygon game",
+          "value": "An exact finite-player classical benchmark measures the advantage of quantum strategies for the polygon game at each odd player count."
+        },
+        "zh": {
+          "statement": "设 $P\\ge 3$ 为奇数。将玩家放在环的顶点 $i\\in\\mathbb Z/P\\mathbb Z$ 上，边 $i$ 由 $i$ 指向 $i+1$。从全部 $2^P$ 个比特串中均匀抽取 $x=(x_i)_i$，每位玩家只能看到自己的 $x_i$。确定性局部应答表 $s$ 在输入 $0$ 时返回 $(a_i,b_i^0,c_i)$，在输入 $1$ 时返回 $(d_i,b_i^1,e_i)$，各输出分量都是比特。\n\n在输入 $x$ 上获胜需要同时满足三项条件。每位玩家返回的三元组具有偶校验，所有返回的中位比特之和 $\\sum_i b_i^{x_i}$ 为偶数，并且对每个所覆盖顶点恰为 $x$ 中取值 $1$ 的顶点的匹配 $M$，都有\n$$\n\\sum_{i\\in M}(d_i+e_{i+1})+\\sum_{j\\notin V(M)}a_j\n\\equiv |M|\\pmod 2.\n$$\n这里 $V(M)$ 是 $M$ 所覆盖的顶点集合。用有向边的编号表示 $M$，并允许空匹配。若没有匹配与 $x$ 对应，则只要求前两项奇偶性条件。\n\n记 $w_P(s)$ 为应答表 $s$ 获胜的输入所占比例。使用共享随机性的经典策略以权重 $\\mu(s)\\ge 0$ 抽取确定性应答表，且 $\\sum_s\\mu(s)=1$，抽取与输入 $x$ 独立。对每个奇数 $P\\ge 3$，作者猜想最优经典胜率满足\n$$\np_{\\mathrm{cl}}^*(P)=1-\\frac{F_{P-1}}{2^P},\n\\qquad F_0=0,\\quad F_1=1,\\quad F_{n+2}=F_{n+1}+F_n.\n$$\n这一猜想是否成立？等价地，对每个这样的 $P$，任意上述 $\\mu$ 都满足 $\\sum_s\\mu(s)w_P(s)\\le 1-F_{P-1}/2^P$，且存在一张确定性应答表 $s$ 使 $w_P(s)=1-F_{P-1}/2^P$。",
+          "title": "Bulchandani–Burnell–Sondhi 的奇数边多边形游戏斐波那契猜想",
+          "value": "确定每个奇数玩家人数下的精确经典基准，从而量化多边形游戏中量子策略的优势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vir B. Bulchandani",
+          "Fiona J. Burnell",
+          "S. L. Sondhi"
+        ],
+        "locator": "arXiv:2206.11252v2, §IV.A.3, Classical winning probabilities, printed/PDF p. 14, Eq. (94) and the immediately following sentence “We conjecture that this bound is tight.” The rules are in §IV.A.1, pp. 12–13, Conditions 1–6, including Eq. (84).",
+        "path": "README.md",
+        "prior_credit": "Bulchandani, Burnell and Sondhi give the attaining strategy for the lower bound in Eqs. (92)–(94) and record the exact values for three and five players in §IV.A.3, p. 14, the latter in Eq. (91). They conjecture tightness for every odd player count.",
+        "revision": "7459c9a2a5bf6721350c9c9020983679cf04958b",
+        "sha256": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8"
+      },
+      "state": "preparing",
+      "target_digest": "650806b36b60a3da2f396e6a27260332ca2187a86de128e18be9fab306c82f67"
+    }
+  }
 }
