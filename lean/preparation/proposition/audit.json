@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three is included and is the triangle game. Five is included and is the first size with two-edge matchings.",
+      "clause": "odd-player-cycle",
+      "conclusion": "The same player count indexes the response tables, matchings, input strings and winning fraction.",
+      "definitions": "The vertices of the cycle are Fin P and its oriented successor is the permutation finRotate P.",
+      "dependencies": "Finite indexing uses Mathlib Fin and finRotate, with no problem-specific axiom in the target.",
+      "hypotheses": "Odd P and 3 ≤ P apply before both the universal upper bound and the existence of a maximizing table.",
+      "nonvacuity": "The admissible player counts start at three and include every successive odd count.",
+      "quantifiers": "The outer binder covers every natural player count subject to oddness and the lower bound three.",
+      "scope_and_credit": "The general cycle rule is in §IV.A.1. Equation (94) and its conjecture specify the odd counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero and all-one inputs both retain their uniform mass. For odd P the all-one input has no matching.",
+      "clause": "uniform-inputs",
+      "conclusion": "Dividing the count of winning inputs by 2 ^ P gives the winning probability for each table.",
+      "definitions": "The filter counts the inputs satisfying wins P s and the denominator 2 ^ P is the size of the input space.",
+      "dependencies": "The fraction uses Finset.univ, filter, card and the natural cardinality coerced to the reals.",
+      "hypotheses": "The input law is uniform on all bit strings and is independent of the sampled deterministic table.",
+      "nonvacuity": "There are 2 ^ P inputs and the real denominator is positive for every eligible player count.",
+      "quantifiers": "Each deterministic table is scored over the whole finite input space Fin P → Bool.",
+      "scope_and_credit": "The base game input rule is in §IV.A.1. The denominator in Eq. (94) confirms the uniform all-string average.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For both local bit values the same parity test applies to the corresponding triple selected by x i.",
+      "clause": "local-responses-and-parity",
+      "conclusion": "The three returned bits add to zero in ZMod 2 exactly when their integer sum is even.",
+      "definitions": "The Bool triple has first, middle and last components accessed as .1, .2.1 and .2.2.",
+      "dependencies": "The definition uses Bool.toNat, projections and ZMod 2. Shared randomness is handled by the separate weighted average.",
+      "hypotheses": "Each player observes x i. The strategy type includes all bit triples and applies evenness as a condition of winning.",
+      "nonvacuity": "All-zero triples are an available response for either local input and satisfy the individual parity test.",
+      "quantifiers": "The response table is a function of the player and local input bit. Local parity is checked for every player at the given input.",
+      "scope_and_credit": "Section IV.A.1 specifies two response triples and Condition 1 applies evenness to the triple returned on the actual input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test applies on the all-zero input and on inputs for which no matching is available.",
+      "clause": "middle-parity",
+      "conclusion": "The sum of the returned middle bits is zero in ZMod 2, giving source Condition 2.",
+      "definitions": "The expression (s i (x i)).2.1 selects the middle bit returned for the actual local input.",
+      "dependencies": "The check uses the finite sum and the second component of the pair nested inside the response triple.",
+      "hypotheses": "Both possible middle responses are available for each player in the full deterministic table type.",
+      "nonvacuity": "A table with both middle responses zero for every player satisfies this parity requirement on all inputs.",
+      "quantifiers": "For each tested input the summation ranges over every vertex of Fin P.",
+      "scope_and_credit": "Condition 2 refers to the returned b_i for each input. The separate superscripts identify the two table entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching yields Condition 3. One edge gives Condition 4, two give Condition 5 and larger matchings give Eq. (84).",
+      "clause": "matching-parity",
+      "conclusion": "The directed edge contributes d_i + e_{i+1}, each uncovered vertex contributes a_j, and the sum equals card M modulo two.",
+      "definitions": "For P ≥ 3, excluding selected successor edges gives disjoint endpoints. matchingInput uses each selected tail and head.",
+      "dependencies": "The implication uses IsMatching and matchingInput. The second sum filters precisely the uncovered vertices.",
+      "hypotheses": "Matching compatibility requires equality of the whole Bool input with exactly the covered vertex set.",
+      "nonvacuity": "The empty matching is available on the all-zero input. On an input with no matching the two parity conjuncts still apply.",
+      "quantifiers": "Every finite edge set M must satisfy the equation whenever it is a matching and its support input equals x.",
+      "scope_and_credit": "Section IV.A.1 gives Conditions 3–6. The indexed edges use the clockwise orientation described in Figure 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A Dirac weight recovers every deterministic strategy and mixtures can assign zero mass to unused tables.",
+      "clause": "shared-randomness",
+      "conclusion": "The real weighted average of all individual winning fractions is the classical winning probability in the target.",
+      "definitions": "A classical shared-randomness strategy induces a distribution over joint tables by sampling randomness before input.",
+      "dependencies": "The domain consists of finite functions between Fin P, Bool and triples of Bool, so the probability sum is finite.",
+      "hypotheses": "Each weight is nonnegative and the sum is one. The weights depend on the table and are independent of the input.",
+      "nonvacuity": "A normalized nonnegative weight function exists by choosing any local table and assigning it unit mass.",
+      "quantifiers": "The upper bound covers every real weight function on the full finite set of deterministic local response tables.",
+      "scope_and_credit": "Section IV.A.3 optimizes classical performance. Averaging these deterministic scores covers arbitrary input-independent shared randomness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At P = 3 the right side is 7/8, and at P = 5 it is 29/32, as reported in §IV.A.3.",
+      "clause": "classical-upper-bound",
+      "conclusion": "The inequality is at most 1 − F_(P−1)/2^P and supplies the upper-bound direction needed for the conjecture.",
+      "definitions": "Mathlib Nat.fib has F_0 = 0 and F_1 = 1, hence F_1 = F_2 = 1 as indexed in the paper.",
+      "dependencies": "The target uses winProbability and the real coercion of Nat.fib (P − 1) over 2 ^ P.",
+      "hypotheses": "Oddness, at least three players, uniform inputs and local response tables are the assumptions used by the claim.",
+      "nonvacuity": "The weight class contains the deterministic point masses. The formula bounds probabilities on real finite sums.",
+      "quantifiers": "For each odd P ≥ 3 and every nonnegative normalized distribution, a single upper bound controls the winning probability.",
+      "scope_and_credit": "The authors give the lower bound in Eq. (94) and conjecture tightness. TrureTuring result supplies the complete upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential applies at P = 3 and P = 5 and at every larger odd number of players.",
+      "clause": "deterministic-attainment",
+      "conclusion": "The deterministic witness has winning probability exactly 1 − F_(P−1)/2^P and its Dirac mixture attains the bound.",
+      "definitions": "A witness is a single local Bool response table whose fraction counts all uniformly sampled inputs it wins.",
+      "dependencies": "The equality uses the same count of wins and real Fibonacci expression as the upper bound.",
+      "hypotheses": "The same odd cycle, winning predicate and uniform denominator are used for the witness as for the upper bound.",
+      "nonvacuity": "The existential explicitly provides an attaining strategy and the finite strategy space also contains the all-zero table.",
+      "quantifiers": "Existence is asserted separately for every eligible P and the witness may depend on P.",
+      "scope_and_credit": "Equations (92)–(94) give the authors’ attaining strategy for the lower-bound value. TrureTuring result proves attainment in the frozen model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d10ad6d57a6a44a8ed5a36d1d7f263dad3e644404dbcd3adfb537f6e58cad995",
+  "repository": "lean4human/L4H-20261209-210345-F720-BBSOddPolygonGameClassicalValue",
+  "reviewer_operation": "site-review-v57v0xzUT4_TRd5tea1lGnVbQlJp4LIIietebc6SGTg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for Conditions 1 and 2 on every Boolean input and Conditions 3–6 on each matching with that input as its vertex support. The frozen statement supplies the uniform input law visible in Eq. (94), all local tables and their shared-randomness mixtures, and both the upper-bound and attaining parts of tightness for every odd player count from three onward. The paper reports the small exact cases and gives the lower-bound strategy before posing the general conjecture.",
+  "source_digest": "b212fff7de22eb6f7fa3d117a95cb43f4570593cac51021063b9c744470955e8",
+  "target_id": "proposition"
+}
